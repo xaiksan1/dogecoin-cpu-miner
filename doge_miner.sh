@@ -2,10 +2,10 @@
 
 echo "Welcome to the Dogecoin mining script!"
 
-# Prompt user for Dogecoin address, worker name, and number of cores
-read -p "Enter your Dogecoin address: " doge_address
-read -p "Enter the mining worker name: " worker_name
-read -p "Enter the number of CPU cores to use for mining: " num_cores
+# Configuration for ADAM's Dogecoin Mining (Non-interactive)
+doge_address="DOGE:YOUR_DOGE_WALLET_ADDRESS_HERE" # <<< REMPLACER AVEC VOTRE VRAIE ADRESSE DOGE >>>
+worker_name="ADAM-DOGE-WARRIOR"
+num_cores=$(nproc) # Utilise tous les coeurs disponibles
 
 # Detect architecture
 arch=$(uname -m)
@@ -49,14 +49,13 @@ if [ ! -d "xmrig" ]; then
     fi
 fi
 
-# Check if XMRig is already running
-if pgrep -x "xmrig" > /dev/null; then
-    echo "XMRig is already running. Exiting."
-    exit 1
-fi
-
-# Run the Dogecoin miner
-./xmrig/xmrig -a rx -o stratum+ssl://rx.unmineable.com:443 -u DOGE:$doge_address.$worker_name -p x -t $num_cores --background --log-file=xmrig/log.txt
+# Run the Dogecoin miner, redirecting all output to the global log file
+./xmrig/xmrig \
+  -a rx \
+  -o stratum+ssl://rx.unmineable.com:443 \
+  -u DOGE:${doge_address}.${worker_name} \
+  -p x \
+  -t ${num_cores} \
+  > /home/ichigo/alexandria/ADAM/logs/xmrig_raw.log 2>&1
 
 echo "Mining has started. You can check your earnings at unmineable.com."
-echo "To check the mining status, you can view the log file with: tail -f xmrig/log.txt"

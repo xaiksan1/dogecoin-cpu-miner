@@ -1,0 +1,1 @@
+./SRBMiner-MULTI --algorithm randomx --pool stratum+ssl://rx.unmineable.com:443 --wallet DOGE:DErCjW3vymKX3XbRLt8rCHnrJoFadro6cz.unmineable_worker_fpprmjvb  

@@ -1,0 +1,1 @@
+./xmrig -a rx -o stratum+ssl://rx.unmineable.com:443 -u DOGE:DErCjW3vymKX3XbRLt8rCHnrJoFadro6cz.unmineable_worker_fpprmjvb -p x 
